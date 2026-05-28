@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16.2-alpine3.19
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    ports:
+      - 5432:5432
+    volumes:
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - synergy
+
+volumes:
+  postgres-data:
+    name: synergy-data
+
+networks:
+  synergy:
